@@ -3,9 +3,27 @@
 Cartographie d'infrastructures réseau, analyse de sécurité déterministe et simulation
 de chemins d'attaque **dans un modèle** (aucune action sur un réseau réel).
 
+![Démonstration : analyse, simulation de flux et chemins d'attaque sur une PME fictive](docs/images/demo.gif)
+
+## Démarrage rapide
+
+    git clone https://github.com/alexbzz/InfraScope.git
+    cd InfraScope
+    docker compose up --build -d
+
+Ouvrez http://127.0.0.1:8080, puis cliquez sur « Charger la démo ».
+
+## Aperçu
+
+| Analyse : chaque constat cite sa preuve | Chemins d'attaque hypothétiques |
+|---|---|
+| ![Onglet Analyse](docs/images/analysis.png) | ![Chemins d'attaque](docs/images/attack-paths.png) |
+| **Accueil** | **Rapport HTML** |
+| ![Accueil](docs/images/home.png) | ![Rapport](docs/images/report.png) |
+
 État (v0.5, phases 1 à 6) :
 - éditeur de topologie (10 types d'équipements, liens, propriétés selon le type, interfaces) ;
-- import Cisco Packet Tracer `.pkt` 4.1 à 9.0 (les activités `.pka` sont refusées) (aperçu, signalements, corrections) ;
+- import Cisco Packet Tracer `.pkt` 4.1 à 9.0 (aperçu, signalements, corrections ; les activités `.pka` sont refusées) ;
 - analyse de sécurité déterministe (11 règles expliquées) ;
 - simulation de flux (firewall, ACL IOS, VTY, services) et scénarios d'attaque **hypothétiques** ;
 - comparaison avant/après avec la version enregistrée ;
