@@ -33,7 +33,7 @@ la configuration. Un port portant une adresse IP est rattaché selon cet ordre :
 
 ## Ce qui n'est volontairement pas extrait
 
-- **Le réseau « réponse » des activités `.pka`** : seul le premier réseau (réseau de travail) est lu.
+- **Les activités `.pka`** : refusées, par l'extension avant tout déchiffrement, et par la balise racine si l'extension a été changée. Ce sont des contenus de cours protégés (corrigés inclus) ; InfraScope ne lit que vos propres fichiers `.pkt`.
 - **Mots de passe hors configuration** : mot de passe de l'activité, `OPTIONS/PASS`, VTP, comptes des serveurs. Ils ne sont jamais lus, car l'import fonctionne par liste blanche de champs.
 - **Associations Wi-Fi** : ce ne sont pas des liens dans le XML. Un appareil sans fil apparaît donc isolé, avec le signalement `pkt.interface.wireless_unlinked`.
 - **ACL et règles de firewall** : elles restent dans la configuration conservée, où le moteur d'analyse les lit (docs/ANALYSIS.md).
@@ -80,7 +80,7 @@ Un fichier non pris en charge affiche le message du serveur, sans aucun résulta
 ## Tests
 
 - `tests/test_pkt_importer.py` : documents synthétiques reprenant la structure observée
-  (références `save-ref-id` et par position, activité à trois réseaux, extrémité
+  (références `save-ref-id` et par position, refus des activités `.pka`, extrémité
   introuvable, port sans nom, Wi-Fi, absence de secret dans le JSON exporté).
 - `frontend/e2e/import.spec.ts` : parcours complet sur un `.pkt` synthétique généré par
   `backend/tests/make_pkt_fixture.py`, et refus d'un fichier aléatoire.

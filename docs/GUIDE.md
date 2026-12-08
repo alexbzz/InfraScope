@@ -7,7 +7,7 @@ InfraScope travaille sur un **modèle** de réseau : rien n'est jamais envoyé s
 Depuis la liste des projets :
 
 - **Nouveau projet** : un canvas vide.
-- **Importer depuis Packet Tracer** : déposer un `.pkt` ou `.pka` (versions 4.1 à 9.0).
+- **Importer depuis Packet Tracer** : déposer un `.pkt` (versions 4.1 à 9.0). Les activités `.pka` sont refusées : ce sont des contenus de cours protégés.
   L'aperçu montre la topologie et les signalements, sans rien enregistrer. On peut nommer
   les interfaces inconnues et typer les équipements « Autre », puis « Créer le projet ».
 - **Importer un projet JSON** : un fichier exporté par InfraScope, par exemple

@@ -45,7 +45,7 @@ def _check(args):
 @pytest.mark.skipif(not CORPUS, reason="INFRASCOPE_PKT_CORPUS non défini")
 def test_corpus_matches_oracle():
     root = Path(CORPUS).expanduser()
-    rows = _load_manifest()
+    rows = [r for r in _load_manifest() if r["filename"].lower().endswith(".pkt")]  # .pka refusés
     present = [(root / r["filename"], r) for r in rows if (root / r["filename"]).is_file()]
     assert present, f"aucun fichier du manifeste trouvé dans {root}"
     with ProcessPoolExecutor() as ex:
@@ -76,7 +76,8 @@ def _import(args):
 @pytest.mark.skipif(not CORPUS, reason="INFRASCOPE_PKT_CORPUS non défini")
 def test_corpus_imports_without_error():
     root = Path(CORPUS).expanduser()
-    present = [(root / r["filename"], r) for r in _load_manifest() if (root / r["filename"]).is_file()]
+    present = [(root / r["filename"], r) for r in _load_manifest()
+               if (root / r["filename"]).is_file() and r["filename"].lower().endswith(".pkt")]
     assert present
     with ProcessPoolExecutor() as ex:
         failures = [f for f in ex.map(_import, present, chunksize=4) if f]

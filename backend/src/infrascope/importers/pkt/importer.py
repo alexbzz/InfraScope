@@ -1,4 +1,4 @@
-"""Importeur Cisco Packet Tracer (.pkt / .pka) -> modèle InfraScope.
+"""Importeur Cisco Packet Tracer (.pkt) -> modèle InfraScope.
 
 Ce qui est extrait (règles établies sur le corpus de 950 fichiers, docs/PKT_FEASIBILITY.md) :
 - équipements : NETWORK/DEVICES/DEVICE, avec ENGINE/NAME, ENGINE/TYPE (+ @model) et
@@ -13,8 +13,8 @@ Les éléments PORT n'ont pas de nom dans le XML. Un PORT n'est rattaché à un 
 par une règle explicite (même IP que dans la configuration, ou interface unique),
 sinon il est importé avec un nom provisoire et un signalement.
 
-Pour un .pka (activité), seul le réseau de travail (premier réseau) est lu ; le réseau
-« réponse » de l'activité n'est jamais extrait.
+Les fichiers d'activité (.pka, contenus de cours protégés) sont refusés : par leur
+extension avant tout décodage, et par leur balise racine si l'extension a été changée.
 """
 
 from __future__ import annotations
@@ -34,7 +34,9 @@ from ..common.ios import IosConfig, mask_secrets, parse_ios
 from .codec import PktDecodeError, decode_pkt
 from .xmlsafe import parse_pt_xml
 
-IMPORTER_VERSION = "0.2.0"
+IMPORTER_VERSION = "0.3.0"
+ACTIVITY_REFUSED = ("les fichiers d'activité Packet Tracer (.pka) ne sont pas pris en charge : "
+                    "ce sont des contenus de cours protégés. Seuls les fichiers .pkt sont acceptés.")
 # Les icônes Packet Tracer (~50 px) sont plus petites que les cartes InfraScope (~200 px) :
 # les coordonnées du canvas sont multipliées pour garder la disposition lisible.
 # Facteur enregistré dans metadata.import.position_scale (donnée d'affichage, pas réseau).
@@ -80,6 +82,8 @@ class PktImporter:
     format_id = FORMAT_ID
 
     def parse(self, data: bytes, filename: str) -> ImportResult:
+        if filename.lower().endswith(".pka"):
+            raise UnsupportedFormatError(ACTIVITY_REFUSED)
         try:
             decoded = decode_pkt(data)
         except PktDecodeError as exc:
@@ -174,14 +178,7 @@ class _Mapper:
         if root.tag == "PACKETTRACER5":
             return root, "/PACKETTRACER5"
         if root.tag in ("PACKETTRACER5_ACTIVITY", "PACKETTRACER_ACTIVITY"):
-            inner = "PACKETTRACER5" if root.tag == "PACKETTRACER5_ACTIVITY" else "PACKETTRACER"
-            labs = root.findall(inner)
-            if not labs:
-                raise UnsupportedFormatError("activité sans réseau embarqué")
-            self.issue("info", "pkt.activity.working_network_only",
-                       f"Fichier d'activité : seul le réseau de travail est importé "
-                       f"({len(labs)} réseau(x) embarqué(s) ; le réseau réponse est ignoré).")
-            return labs[0], f"/{root.tag}/{inner}[1]"
+            raise UnsupportedFormatError(ACTIVITY_REFUSED)
         raise UnsupportedFormatError(f"racine XML inattendue : {root.tag}")
 
     # -- équipements ----------------------------------------------------------

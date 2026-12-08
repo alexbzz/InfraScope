@@ -79,16 +79,16 @@ function ChooseFile({ info, error, onFile }: { info: ImporterInfo | null; error?
            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
            onDragLeave={() => setOver(false)}
            onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) onFile(f); }}>
-        <p><strong>Déposez un fichier .pkt ou .pka ici</strong></p>
+        <p><strong>Déposez un fichier .pkt ici</strong></p>
         <button type="button" className="primary" onClick={() => input.current?.click()}>Choisir un fichier</button>
-        <input ref={input} type="file" accept=".pkt,.pka" hidden data-testid="pkt-input"
+        <input ref={input} type="file" accept=".pkt" hidden data-testid="pkt-input"
                onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
       {error && <p className="import-error" role="alert">{error}</p>}
       <ul className="field-help import-notes">
         <li>Versions validées : {info?.validated_versions ?? "…"}. Taille maximale : 50 Mo.</li>
         <li>Lecture seule : le fichier n'est ni modifié ni conservé. Seul le projet que vous validerez est enregistré.</li>
-        <li>Les secrets des configurations IOS sont masqués. Pour une activité (.pka), seul le réseau de travail est lu, jamais le corrigé.</li>
+        <li>Les secrets des configurations IOS sont masqués. Les activités (.pka) ne sont pas acceptées.</li>
         <li>Rien n'est inventé : ce qui n'a pas pu être déterminé est signalé, et vous pourrez le corriger avant de valider.</li>
       </ul>
     </div>

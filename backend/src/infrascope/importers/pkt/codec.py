@@ -1,4 +1,4 @@
-"""Décodage des fichiers Cisco Packet Tracer (.pkt / .pka) vers leur XML interne.
+"""Décodage des fichiers Cisco Packet Tracer (.pkt) vers leur XML interne.
 
 Algorithme repris de pka2xml (Mirco De Zorzi, licence BSD-2-Clause,
 https://github.com/mircodz/pka2xml, include/pka2xml.hpp). Réécrit en Python ;

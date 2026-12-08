@@ -5,7 +5,7 @@ de chemins d'attaque **dans un modèle** (aucune action sur un réseau réel).
 
 État (v0.5, phases 1 à 6) :
 - éditeur de topologie (10 types d'équipements, liens, propriétés selon le type, interfaces) ;
-- import Cisco Packet Tracer `.pkt`/`.pka` 4.1 à 9.0 (aperçu, signalements, corrections) ;
+- import Cisco Packet Tracer `.pkt` 4.1 à 9.0 (les activités `.pka` sont refusées) (aperçu, signalements, corrections) ;
 - analyse de sécurité déterministe (11 règles expliquées) ;
 - simulation de flux (firewall, ACL IOS, VTY, services) et scénarios d'attaque **hypothétiques** ;
 - comparaison avant/après avec la version enregistrée ;
@@ -68,6 +68,12 @@ Interface sur http://127.0.0.1:8080. Les projets sont stockés dans le volume `i
 
 - Aucun scan, aucune découverte ni aucune connexion à un réseau réel.
 - Pas d'assistant IA : le moteur fonctionne sans, et aucune donnée ne quitte la machine.
+
+## Prochaines versions (pistes)
+
+- Import de configurations Cisco collées en texte (`show running-config`) et export des configurations.
+- Import et export de projets GNS3.
+- Génération d'une infrastructure assistée par IA, vérifiée par le moteur d'analyse.
 
 ## Licence
 

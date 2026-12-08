@@ -1,1 +1,1 @@
-"""Import Cisco Packet Tracer (.pkt/.pka) — preuve de faisabilité."""
+"""Import Cisco Packet Tracer (.pkt) — preuve de faisabilité."""

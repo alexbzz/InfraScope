@@ -146,16 +146,22 @@ def test_wireless_port_flagged():
     assert "pkt.interface.wireless_unlinked" in codes(run(lab(devs, [])))
 
 
-def test_activity_imports_working_network_only():
+def test_pka_extension_refused_before_decoding(monkeypatch):
+    from infrascope.importers.pkt import importer as mod
+
+    def no_decode(_data):
+        raise AssertionError("un .pka ne doit pas être déchiffré")
+    monkeypatch.setattr(mod, "decode_pkt", no_decode)
+    with pytest.raises(UnsupportedFormatError, match=r"\.pka"):
+        PktImporter().parse(b"x" * 64, "Activite.PKA")
+
+
+def test_activity_content_refused_even_if_renamed():
     working = lab([device("R1", "Router", "2911", 0, 0, config=[])], [])
-    answer = lab([device("R1", "Router", "2911", 0, 0, config=[]),
-                  device("ANSWER", "Router", "2911", 0, 0, config=[])], [])
-    xml = (f"<PACKETTRACER5_ACTIVITY><VERSION>9.0.0.0810</VERSION>{working}{working}{answer}"
+    xml = (f"<PACKETTRACER5_ACTIVITY><VERSION>9.0.0.0810</VERSION>{working}{working}"
            f"<ACTIVITY PASS=\"secretpass\"/></PACKETTRACER5_ACTIVITY>")
-    r = run(xml, name="act.pka")
-    assert [n.name for n in r.project.nodes] == ["R1"]
-    assert "pkt.activity.working_network_only" in codes(r)
-    assert "secretpass" not in r.project.model_dump_json()
+    with pytest.raises(UnsupportedFormatError, match="activité"):
+        run(xml, name="renomme.pkt")
 
 
 def test_garbage_is_unsupported():

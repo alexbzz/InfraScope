@@ -2,7 +2,6 @@
 export const ISSUE_TITLES: Record<string, string> = {
   "pkt.decode.warning": "Anomalie de décodage",
   "pkt.xml.sanitized": "Caractères de contrôle remplacés",
-  "pkt.activity.working_network_only": "Activité : réseau de travail seul",
   "pkt.device.type_unmapped": "Type d'équipement sans équivalent",
   "pkt.device.no_position": "Position absente",
   "pkt.device.physical_only_skipped": "Objets physiques non importés",

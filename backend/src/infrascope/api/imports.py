@@ -27,7 +27,7 @@ class ImporterInfo(BaseModel):
 
 
 IMPORTERS = {"pkt": PktImporter()}
-INFOS = [ImporterInfo(format_id="pkt", label="Cisco Packet Tracer", extensions=[".pkt", ".pka"],
+INFOS = [ImporterInfo(format_id="pkt", label="Cisco Packet Tracer", extensions=[".pkt"],
                       status="lecture seule", validated_versions="Packet Tracer 4.1 à 9.0")]
 
 

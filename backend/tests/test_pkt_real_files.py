@@ -11,7 +11,7 @@ from infrascope.importers.pkt.importer import PktImporter
 from infrascope.importers.pkt.xmlsafe import parse_pt_xml
 
 FIXTURES = sorted(p for p in (Path(__file__).parent / "fixtures" / "pkt").glob("*")
-                  if p.suffix.lower() in {".pkt", ".pka"})
+                  if p.suffix.lower() in {".pkt"})
 
 
 @pytest.mark.skipif(not FIXTURES, reason="aucun fichier .pkt réel dans tests/fixtures/pkt/")
