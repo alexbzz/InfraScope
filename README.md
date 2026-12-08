@@ -77,6 +77,13 @@ Interface sur http://127.0.0.1:8080. Les projets sont stockés dans le volume `i
 
 ## Licence
 
-À choisir avant toute publication. Point à vérifier au préalable : le module d'import `.pkt`
-déchiffre un format Cisco (voir docs/PKT_FEASIBILITY.md, risques juridiques) ; il est isolé
-dans `backend/src/infrascope/importers/pkt/` pour pouvoir être retiré ou désactivé.
+InfraScope est distribué sous licence **GNU Affero General Public License v3.0** (AGPL-3.0,
+voir `LICENSE`). Vous pouvez l'utiliser, le modifier et le redistribuer ; toute version
+modifiée, y compris proposée comme service en ligne, doit publier son code source sous la
+même licence.
+
+Le module d'import `.pkt` (`backend/src/infrascope/importers/pkt/`) reproduit l'algorithme de
+[pka2xml](https://github.com/mircodz/pka2xml) (BSD-2-Clause), sans en copier le code. Il ne
+sert qu'à lire vos propres fichiers, à des fins d'interopérabilité ; les activités `.pka` sont
+refusées. Packet Tracer est une marque de Cisco ; InfraScope n'est ni affilié à Cisco ni
+approuvé par Cisco.

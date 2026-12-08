@@ -7,7 +7,7 @@ name = "infrascope"
 version = "0.5.0"
 description = "Cartographie et analyse de sécurité d'infrastructures réseau (modèle simulé)"
 requires-python = ">=3.11"
-license = "MIT"
+license = "AGPL-3.0-or-later"
 dependencies = [
     "defusedxml>=0.7",
     "pydantic>=2.9",
