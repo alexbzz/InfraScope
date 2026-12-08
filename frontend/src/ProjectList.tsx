@@ -37,14 +37,14 @@ function Logo() {
 function TopologyArt() {
   const n = (x: number, y: number, label: string, color: string) => (
     <g key={label}>
-      <rect x={x - 26} y={y - 13} width="52" height="26" rx="5" fill="#fff" stroke="#c9d1dc" />
+      <rect x={x - 26} y={y - 13} width="52" height="26" rx="5" fill="#1b222c" stroke="#3a4656" />
       <rect x={x - 21} y={y - 7} width="14" height="14" rx="3" fill={color} />
-      <text x={x - 3} y={y + 4} fontSize="10" fill="#3d4756">{label}</text>
+      <text x={x - 3} y={y + 4} fontSize="10" fill="#c2cbd7">{label}</text>
     </g>
   );
   return (
     <svg className="hero-art" viewBox="0 0 320 190" aria-hidden="true">
-      <g stroke="#9fb0c6" strokeWidth="1.4" fill="none">
+      <g stroke="#55657a" strokeWidth="1.4" fill="none">
         <path d="M160 30V70" /><path d="M160 96V120" />
         <path d="M160 120H70V150" /><path d="M160 120V150" /><path d="M160 120H250V150" />
         <path d="M186 83H256" strokeDasharray="4 3" />
