@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infrascope"
+version = "0.5.0"
+description = "Cartographie et analyse de sécurité d'infrastructures réseau (modèle simulé)"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "defusedxml>=0.7",
+    "pydantic>=2.9",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "networkx>=3.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pycryptodome>=3.20", "httpx2>=2.18", "pyflakes>=3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["corpus: corpus de fichiers Packet Tracer réels (long, nécessite INFRASCOPE_PKT_CORPUS)"]

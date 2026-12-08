@@ -1,0 +1,652 @@
+{
+  "format": "infrascope-project",
+  "format_version": 1,
+  "exported_at": "2026-12-07T00:00:00Z",
+  "project": {
+    "schema_version": 1,
+    "id": "demo-pme",
+    "name": "Démo : PME fictive",
+    "description": "Projet de démonstration FICTIF fourni avec InfraScope (adresses privées et de documentation).",
+    "nodes": [
+      {
+        "id": "inet",
+        "name": "Internet",
+        "device_type": "internet",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 0.0,
+          "y": 250.0
+        },
+        "interfaces": [],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "fw",
+        "name": "FW-EDGE",
+        "device_type": "firewall",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 260.0,
+          "y": 250.0
+        },
+        "interfaces": [
+          {
+            "id": "fw:outside",
+            "name": "outside",
+            "ip_addresses": [
+              "203.0.113.2/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          },
+          {
+            "id": "fw:dmz",
+            "name": "dmz",
+            "ip_addresses": [
+              "172.16.10.1/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          },
+          {
+            "id": "fw:inside",
+            "name": "inside",
+            "ip_addresses": [
+              "10.0.0.1/30"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": "high",
+        "properties": {
+          "firewall_rules": [
+            {
+              "action": "allow",
+              "source": "any",
+              "destination": "172.16.10.10",
+              "protocol": "tcp",
+              "port": "443"
+            },
+            {
+              "action": "allow",
+              "source": "any",
+              "destination": "172.16.10.10",
+              "protocol": "tcp",
+              "port": "80"
+            },
+            {
+              "action": "allow",
+              "source": "172.16.10.10",
+              "destination": "10.20.0.10",
+              "protocol": "tcp",
+              "port": "5432"
+            },
+            {
+              "action": "allow",
+              "source": "10.10.0.0/24",
+              "destination": "any",
+              "protocol": "any",
+              "port": ""
+            },
+            {
+              "action": "allow",
+              "source": "10.10.0.0/16",
+              "destination": "any",
+              "protocol": "tcp",
+              "port": "443"
+            },
+            {
+              "action": "deny",
+              "source": "any",
+              "destination": "any",
+              "protocol": "any",
+              "port": ""
+            }
+          ]
+        },
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "web",
+        "name": "SRV-WEB",
+        "device_type": "server",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 520.0,
+          "y": 60.0
+        },
+        "interfaces": [
+          {
+            "id": "web:eth0",
+            "name": "eth0",
+            "ip_addresses": [
+              "172.16.10.10/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": "high",
+        "properties": {
+          "os": "Debian 12",
+          "services": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "name": "HTTPS"
+            },
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "name": "HTTP"
+            },
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "name": "SSH"
+            }
+          ]
+        },
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "rtr",
+        "name": "RTR-CORE",
+        "device_type": "router",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 520.0,
+          "y": 250.0
+        },
+        "interfaces": [
+          {
+            "id": "rtr:GigabitEthernet0/0",
+            "name": "GigabitEthernet0/0",
+            "ip_addresses": [
+              "10.0.0.2/30"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          },
+          {
+            "id": "rtr:GigabitEthernet0/1",
+            "name": "GigabitEthernet0/1",
+            "ip_addresses": [
+              "10.10.0.1/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          },
+          {
+            "id": "rtr:GigabitEthernet0/2",
+            "name": "GigabitEthernet0/2",
+            "ip_addresses": [
+              "10.20.0.1/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {
+          "running_config": "hostname RTR-CORE\nenable password <masqué>\ninterface GigabitEthernet0/0\n ip address 10.0.0.2 255.255.255.252\ninterface GigabitEthernet0/1\n ip address 10.10.0.1 255.255.255.0\n ip access-group LAN-IN in\ninterface GigabitEthernet0/2\n ip address 10.20.0.1 255.255.255.0\nip access-list extended LAN-IN\n 10 permit tcp 10.10.0.0 0.0.0.255 any eq 80\n 20 permit tcp 10.10.0.0 0.0.0.255 any eq 443\n 30 permit udp 10.10.0.0 0.0.0.255 any eq 53\n 40 permit tcp 10.10.0.0 0.0.0.255 host 10.20.0.10 eq 5432\n 50 deny ip any any\naccess-list 99 permit 10.10.0.0 0.0.0.255\nsnmp-server community <masqué> RW\nline vty 0 4\n login local\n transport input telnet ssh\n"
+        },
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "sw-lan",
+        "name": "SW-LAN",
+        "device_type": "switch",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 780.0,
+          "y": 380.0
+        },
+        "interfaces": [],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "pc1",
+        "name": "PC-COMPTA",
+        "device_type": "workstation",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 1040.0,
+          "y": 300.0
+        },
+        "interfaces": [
+          {
+            "id": "pc1:eth0",
+            "name": "eth0",
+            "ip_addresses": [
+              "10.10.0.21/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "pc2",
+        "name": "PC-ACCUEIL",
+        "device_type": "workstation",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 1040.0,
+          "y": 460.0
+        },
+        "interfaces": [
+          {
+            "id": "pc2:eth0",
+            "name": "eth0",
+            "ip_addresses": [
+              "10.10.0.22/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "sw-srv",
+        "name": "SW-SERVEURS",
+        "device_type": "switch",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 780.0,
+          "y": 120.0
+        },
+        "interfaces": [],
+        "zone_id": null,
+        "criticality": null,
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "db",
+        "name": "DB-CLIENTS",
+        "device_type": "database",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 1040.0,
+          "y": 60.0
+        },
+        "interfaces": [
+          {
+            "id": "db:eth0",
+            "name": "eth0",
+            "ip_addresses": [
+              "10.20.0.10/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": "critical",
+        "properties": {
+          "engine": "PostgreSQL 16",
+          "services": [
+            {
+              "port": 5432,
+              "protocol": "tcp",
+              "name": "PostgreSQL"
+            }
+          ]
+        },
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "files",
+        "name": "SRV-FICHIERS",
+        "device_type": "server",
+        "vendor": null,
+        "model": null,
+        "position": {
+          "x": 1040.0,
+          "y": 180.0
+        },
+        "interfaces": [
+          {
+            "id": "files:eth0",
+            "name": "eth0",
+            "ip_addresses": [
+              "10.20.0.20/24"
+            ],
+            "mac_address": null,
+            "vlan_id": null,
+            "subnet": null,
+            "status": "up",
+            "properties": {},
+            "source": null,
+            "confidence": "declared"
+          }
+        ],
+        "zone_id": null,
+        "criticality": "high",
+        "properties": {
+          "services": [
+            {
+              "port": 445,
+              "protocol": "tcp",
+              "name": "SMB"
+            },
+            {
+              "port": 21,
+              "protocol": "tcp",
+              "name": "FTP"
+            }
+          ]
+        },
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source_node_id": "inet",
+        "source_interface_id": null,
+        "target_node_id": "fw",
+        "target_interface_id": "fw:outside",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e2",
+        "source_node_id": "fw",
+        "source_interface_id": "fw:dmz",
+        "target_node_id": "web",
+        "target_interface_id": "web:eth0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e3",
+        "source_node_id": "fw",
+        "source_interface_id": "fw:inside",
+        "target_node_id": "rtr",
+        "target_interface_id": "rtr:GigabitEthernet0/0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e4",
+        "source_node_id": "rtr",
+        "source_interface_id": "rtr:GigabitEthernet0/1",
+        "target_node_id": "sw-lan",
+        "target_interface_id": null,
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e5",
+        "source_node_id": "sw-lan",
+        "source_interface_id": null,
+        "target_node_id": "pc1",
+        "target_interface_id": "pc1:eth0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e6",
+        "source_node_id": "sw-lan",
+        "source_interface_id": null,
+        "target_node_id": "pc2",
+        "target_interface_id": "pc2:eth0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e7",
+        "source_node_id": "rtr",
+        "source_interface_id": "rtr:GigabitEthernet0/2",
+        "target_node_id": "sw-srv",
+        "target_interface_id": null,
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e8",
+        "source_node_id": "sw-srv",
+        "source_interface_id": null,
+        "target_node_id": "db",
+        "target_interface_id": "db:eth0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      },
+      {
+        "id": "e9",
+        "source_node_id": "sw-srv",
+        "source_interface_id": null,
+        "target_node_id": "files",
+        "target_interface_id": "files:eth0",
+        "connection_type": "ethernet",
+        "properties": {},
+        "source": {
+          "origin": "manual",
+          "format_id": null,
+          "file_name": null,
+          "locator": null,
+          "importer_version": null
+        },
+        "confidence": "declared"
+      }
+    ],
+    "flows": [],
+    "zones": [],
+    "metadata": {},
+    "created_at": "2026-12-07T00:00:00Z",
+    "updated_at": "2026-12-07T00:00:00Z"
+  }
+}

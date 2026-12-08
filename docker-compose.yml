@@ -1,0 +1,21 @@
+# Usage local : http://127.0.0.1:8080 (ports liés à la boucle locale uniquement).
+services:
+  backend:
+    build: ./backend
+    environment:
+      INFRASCOPE_DB: /data/infrascope.db
+      INFRASCOPE_MAX_UPLOAD_MB: "50"
+    volumes:
+      - infrascope-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  infrascope-data:
